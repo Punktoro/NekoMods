@@ -1,28 +1,35 @@
 # NekoMods Native
 
-Менеджер модов и редактор текстур для Zenless Zone Zero на Windows x64. [Скачать стабильную версию](https://github.com/Punktoro/NekoMods/releases/latest) · [Все выпуски](https://github.com/Punktoro/NekoMods/releases)
+A Windows x64 mod manager and texture editor for Zenless Zone Zero. Manage character outfits, edit textures in 2D and 3D, and build custom loading screens for ZZMI.
 
-## Установка
+[Download the latest stable installer](https://github.com/Punktoro/NekoMods/releases/latest) · [All releases](https://github.com/Punktoro/NekoMods/releases)
 
-В последнем стабильном выпуске откройте **Assets** и скачайте файл `NekoMods-Native-…-x64.exe`. Файлы `NekoMods.release.json` и `NekoMods-x64.pack` нужны встроенному обновлятору. Архивы Source code содержат только материалы этой страницы.
+## Install
 
-Для запуска игры с модами понадобится отдельно настроенный XXMI Launcher с ZZMI. Укажите пути в **Settings → Locations**. Для локального удаления фона установщик предлагает перенести BEN3 из прежней установки или скачать модель отдельно. Игровые ресурсы, библиотеки, проекты и моды в поставку не входят.
+1. Open the latest stable release and select **NekoMods-Native-…-x64.exe** under **Assets**. The updater uses the `.pack` and `.json` files automatically.
+2. Run the installer. For background removal, reuse BEN3 from an existing installation or select the optional download. Other features work without the model.
+3. Open **Settings → Locations**, select your XXMI Launcher and ZZMI Mods folders, and click **Save Paths**.
 
-## Переход с 1.x
+The game, XXMI Launcher, game assets, mods and personal libraries are not included. The base installer is not Authenticode-signed. Verify its SHA-256 against the release notes before running it.
 
-1. Закройте NekoMods. Сохраните копии папки `Library` и соседней `CharacterLibrary`, если она есть.
-2. Установите Native в отдельную папку. Если старая версия обнаружена, оставьте включённым перенос файлов удаления фона и предпросмотра.
-3. Проверьте **Settings → Locations → Library**. При необходимости выберите существующую папку с `library.json` и нажмите **Save Paths**. Программа ищет `CharacterLibrary` рядом с ней.
-4. Если обе папки лежат в каталоге старой программы, перед её удалением скопируйте их в отдельное место, измените путь в Native и проверьте данные после перезапуска. Не запускайте две версии одновременно с одной библиотекой.
+## Upgrading from 1.x
 
-Проекты Recolor с пометкой Legacy доступны для экспорта. Для редактирования их слоёв сохраните старую версию.
+Close NekoMods and back up your `Library` folder and its sibling `CharacterLibrary` if present. Install Native in a separate directory. If setup detects the previous version, you can copy the background removal model and monitor preview artwork.
 
-## Обновления
+Check **Settings → Locations → Library**. Select the folder containing `library.json` and click **Save Paths**. Native looks for `CharacterLibrary` alongside it. If the old application folder contains these libraries, copy both to a separate location before uninstalling. Point Native to the copied `Library` folder and check your data after restarting. Avoid opening the same library in both applications at once.
 
-В **Settings → Updates** выберите **Stable** для обычных выпусков или **Beta** для тестовых. Автоматическую проверку при старте можно отключить. Для ручной проверки нажмите **Check for updates**. После **Download update** сохраните работу и выберите **Restart & install**.
+You can export legacy Recolor projects from Native. Keep the old editor if you need to edit their original layers.
 
-Обновлятор проверяет подпись Ed25519 и SHA-256 изменённых файлов. При ошибке установки или завершении до подтверждения запуска он восстанавливает предыдущие файлы. Возврат на канал Stable переключает следующие проверки на стабильные версии. Для немедленного возврата с тестовой версии закройте программу и запустите стабильный установщик в той же папке Native.
+## Updates
 
-## О проекте
+Choose **Stable** or **Beta** under **Settings → Updates**. Stable skips prereleases. Beta offers newer test builds as well as stable releases. You can disable automatic startup checks and use **Check for updates** at any time.
 
-В этом репозитории публикуются готовые сборки, описания версий и файлы обновлений. Texture Studio основана на модифицированной [TextureCraft](https://github.com/storytold/texturecraft). Лицензии и уведомления зависимостей находятся в папке Licenses и в worker/_internal/licenses. Независимый проект сообщества.
+Click **Download update**, save your work, then choose **Restart & install**. The updater checks the Ed25519 signature on the release manifest, downloads only changed files and verifies their SHA-256 hashes. It rolls back file replacement failures and restores the previous version if the new app exits before startup succeeds.
+
+Switching back to Stable changes which versions you receive next. To return immediately, close the app and run the stable installer in your existing Native folder.
+
+## About
+
+This repository hosts binary releases and update metadata. GitHub's automatic source archives contain the release documentation only. Texture Studio is built on a modified [TextureCraft](https://github.com/storytold/texturecraft). See `Licenses` and `worker/_internal/licenses` in your installation for third-party notices.
+
+NekoMods is an independent community project.
